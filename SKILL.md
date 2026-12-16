@@ -1,11 +1,11 @@
 ---
-name: "analytics-tracking-implementation"
+name: analytics-tracking-implementation
 description: "Designs, audits and repairs how analytics and advertising data is collected, not what the numbers mean. Load for a GA4 backfill, a tracking spec or dataLayer design, a consent or tag-delivery audit, 'our Ads conversions dropped to zero', search counted as Direct, or why sessions, revenue or conversions moved. Not for attributing a traffic movement (update-impact-measurement), GA4 bot traffic (ga4-bot-traffic-audit) or order reconciliation (analytics-shop-transaction-reconciliation). Covers GA4 Measurement Protocol backfills and event replay, dataLayer specs for multi-step forms, tracking design patterns (internal promotions, 404 monitoring, source tagging with URL fragments), one CMS field checked across dataLayer, schema and visible text, joining analytics exports to server or edge logs, Consent Mode v2 signal verification, scripts loaded by both the tag manager and the page template, conversions stopped in one destination while its siblings still record, and repairing a referrer loss per page group."
 license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/analytics-tracking-implementation
-  version: "1.2.0"
+  version: "1.4.0"
   core_max_lines: "163"
 ---
 
@@ -89,11 +89,12 @@ its reference loaded, say so in the deliverable.
   structured data and the visible page; joining an analytics export to
   server or edge logs. **Load before auditing a CMS field's consistency,
   and before advising on any join of analytics data with logs.**
-- `references/consent-and-tag-delivery.md` — Consent Mode v2 signal
-  verification through a CMP and Google's tag consent state; duplicate
-  third-party scripts from the tag manager and the template. **Load before
-  any consent-signal verification or tag-delivery audit, and on any site
-  where both the tag manager and the CMS templates load scripts.**
+- `references/consent-and-tag-delivery.md` — Consent Mode v2 signals and
+  the tag consent state; duplicate scripts from tag manager and template;
+  live checks after a publish; dating a past consent setup from archives.
+  **Load before any consent-signal verification, tag-delivery audit or
+  live check after a publish, before dating a past consent or tag-loading
+  change, and on any site where tag manager and templates both load scripts.**
 - `references/conversions-stopped.md` — reading the stopped destination
   first, verifying its recovery on the same attribution basis, and the
   bidding-lag read when volume stays below baseline. **Load when one
@@ -140,8 +141,7 @@ If a check fails, fix the deliverable and re-run the check before handing over.
 
 ## Companions
 
-All are published companions; their URLs are given at their first mention
-above.
+All are published; their URLs are given at their first mention above.
 
 - `update-impact-measurement` — attributing a traffic or metric movement to
   its cause.

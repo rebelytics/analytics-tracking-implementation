@@ -7,7 +7,7 @@
 measurement-protocol.md 47
 tracking-specs.md 127
 cross-source-checks.md 82
-consent-and-tag-delivery.md 93
+consent-and-tag-delivery.md 187 live checks after a publish and dating a past consent setup from archives
 conversions-stopped.md 77 the bidding-lag read of a shortfall after the fix
 referrer-loss-repair.md 48
 series-movements.md 38
