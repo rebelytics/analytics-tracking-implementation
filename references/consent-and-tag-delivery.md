@@ -9,6 +9,7 @@ Reference file for the `analytics-tracking-implementation` skill. The core `SKIL
 - Consent Mode v2 signal verification
   - Workflow
   - Ground truth: the tag's consent state, not the dataLayer
+  - A consent update that lands after the Initialization trigger
 - Duplicate third-party script loading (tag manager and CMS template)
 - Live checks after a tag-manager publish
   - Identify the container version before reading a hit
@@ -42,8 +43,16 @@ integration.
 4. **Toggle the consent categories and re-run.** Accept only analytics, only
    marketing, all, none, and confirm the signals match each new state.
    Updates on the same page view matter; "it works on the second page view"
-   is not a pass.
-5. **Verify that the downstream tool received the signal.** For a
+   is not a pass. Test each category from a fresh page load as well: set it,
+   then reload, so the tags initialise from the stored consent. A case the
+   tag manager's preview mode cannot reproduce is tested live right after
+   the publish, before any client message states its effect.
+5. **Account for consent set outside the tag manager.** Where the page's own
+   code (an inline script, a theme or plugin setting) also sets or updates
+   consent, a case passes through whichever path granted first, and a broken
+   tag-manager path looks correct. Test each case with that code's effect
+   accounted for, or name which path granted the consent.
+6. **Verify that the downstream tool received the signal.** For a
    third-party tracker, read its command queue (HubSpot's is the `_hsq`
    array) or its visible behaviour. For GA4, read `google_tag_data` and the
    network requests.
@@ -71,6 +80,17 @@ false negative.
 Check the object's shape against a page you know works before reading an
 empty result as a finding: it is an internal structure, not a documented
 interface, and can change.
+
+### A consent update that lands after the Initialization trigger
+
+A consent update made in the Consent Initialization phase governs the tags
+on the Initialization trigger only if it is applied before that trigger is
+evaluated. Make it with a template that calls the consent-state API
+(`updateConsentState`, or the CMP's gallery template), never with `gtag()`
+from a Custom HTML tag: that call is a dataLayer push, processed after
+`gtm.js`, so the Initialization tags see the default state (observed on one
+container at last verification). The failure shape: the consent state reads
+correct afterwards, and the page-view tag never fired.
 
 **Structure browser diagnostics around `window.dataLayer`,
 `google_tag_data` and the CMP's own API** (for Usercentrics,

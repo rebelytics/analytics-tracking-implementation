@@ -5,8 +5,8 @@ license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/analytics-tracking-implementation
-  version: "1.4.0"
-  core_max_lines: "163"
+  version: "1.5.0"
+  core_max_lines: "165"
 ---
 
 # Analytics Tracking Implementation
@@ -121,7 +121,9 @@ Re-read before handing a spec, an audit or a verdict over:
    and names which layer was checked (dataLayer, tag consent state, network
    requests, destination diagnostics).
 3. Consent was tested per category (none, analytics only, marketing only,
-   all) on the same page view, before and after consent.
+   all), on the same page view and from a fresh load with consent stored,
+   with any page code that sets consent accounted for; a case preview could
+   not reproduce was tested live before the deliverable states its effect.
 4. Every third-party script was counted in the page source; a duplicate is
    flagged as a consent risk.
 5. No tag value creates a parameter URL; no analytics cookie is written
